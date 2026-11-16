@@ -1,7 +1,16 @@
 // Personal website only; never deploy this configuration as beads-ai.
 // Check and reuse an existing same-purpose website Worker before first deploy.
+//
+// Static assets serve the whole site. The small worker only fronts
+// /assets/music/* so MP3 range requests get real 206 responses and the
+// player's progress bar can seek. It never touches other routes.
 {
   "name": "laibr-personal-site",
   "compatibility_date": "2026-11-16",
-  "assets": { "directory": "./dist" }
+  "main": "worker/range-shim.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/music/*"]
+  }
 }
