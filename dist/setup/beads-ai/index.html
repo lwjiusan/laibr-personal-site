@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>连接拼豆 AI 重绘</title><style>body{font:16px/1.85 system-ui,sans-serif;color:#303142;background:#f7f6fb;margin:0;padding:24px}main{max-width:760px;margin:auto;background:white;border-radius:18px;padding:clamp(20px,5vw,48px)}h1{font-size:28px;line-height:1.4}h2{font-size:20px;margin-top:30px}a{color:#6653ba}code{background:#f0eef8;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}li{margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border:1px solid #ddd;padding:10px;overflow-wrap:anywhere}.note{padding:14px;background:#f4f1ff;border-radius:8px}.button{display:inline-block;padding:10px 18px;background:#6755b5;color:white;border-radius:8px;text-decoration:none}img{max-width:100%}</style></head><body><main>
+<a href="/apps/beads/">← 返回拼豆工具</a><h1>把千问重绘连到拼豆工具</h1>
+<p>当前个人网站已配置独立重绘服务 <code>https://beads-ai.wangwang-xiaoxiao-su.workers.dev</code>。复用现有 beads-ai Worker，无需新建网站或 Worker。密钥保存在你的 Cloudflare 账号里。</p>
+<h2>1. 已有 Worker：直接进入设置</h2><p>打开 Cloudflare 控制台中的 <strong>beads-ai</strong>，按下面第2步配置 Secret，再返回拼豆页面检查连接。以下代码下载仅供自行维护或备份：</p><details><summary>手动部署参考（现有服务无需重复创建）</summary>
+<ol><li>打开 <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare 控制台</a>，进入 <strong>Workers &amp; Pages</strong>，创建一个 Worker。可从 Hello World 开始，取名如 <code>beads-ai</code>。</li><li>创建并部署后，进入 <strong>Edit code / 编辑代码</strong>。</li><li><a href="./worker.mjs" download="beads-ai-worker.mjs" class="button">下载后端代码</a>　<a href="./worker.mjs" target="_blank" rel="noopener">打开代码</a></li><li>用记事本打开下载的文件，复制全部代码，替换 Worker 编辑器中的全部示例代码，再部署。</li></ol>
+</details><h2>2. 设置两个密钥</h2>
+<p>进入该 Worker 的 <strong>Settings → Variables and Secrets</strong>（设置 → 变量与密钥），添加以下两项，类型均选择 <strong>Secret</strong>。界面若出现 Deploy / 部署，保存后执行部署使配置生效。</p>
+<table><thead><tr><th>名称</th><th>填什么</th></tr></thead><tbody><tr><td><code>DASHSCOPE_API_KEY</code></td><td>你刚取得的北京地域百炼 API Key。</td></tr><tr><td><code>BEADS_ACCESS_TOKEN</code></td><td>自己新设一个至少16位的英文字母和数字口令。与百炼密钥不同，用于保护你的付费接口。</td></tr></tbody></table>
+<p class="note">这两个值都不要写进代码、截图或聊天。不要在拼豆网页中填写百炼 API Key。</p>
+<p>默认只允许当前个人网站 <code>https://laibr-little-things.lwjiusan.chatgpt.site</code> 访问。以后接到其他域名，需要设置变量 <code>ALLOWED_ORIGIN</code> 为那个网站的完整来源地址，例如 <code>https://pd.laiborui.top</code>，末尾不带斜杠。</p>
+<h2>3. 回到拼豆工具，连接服务</h2>
+<ol><li>复制 Worker 提供的 HTTPS 地址，<code>https://beads-ai.wangwang-xiaoxiao-su.workers.dev</code>（前端已默认填入）。在国内网络无法连接时，需要为 Worker 绑定你自己的可用域名；以「检查连接」实际结果为准。</li><li>回到 <a href="/apps/beads/">拼豆工具</a>，展开「连接我的重绘服务」。服务地址填上面的 Worker 地址，体验口令填你设置的 <code>BEADS_ACCESS_TOKEN</code>。</li><li>点击「检查连接」。这个按钮只验证配置，不调用图片模型。</li><li>上传原图，点击「生成 AI 草稿」。满意后点击「使用草稿」，再选择格数，生成拼豆图纸。</li></ol>
+<h2>费用与测试范围</h2><p>模型固定为 <code>qwen-image-2.1-turbo</code>，每次只生成1张，按百炼当前价格计费。Cloudflare 的请求等资源按你的账号套餐计算。代码不自动重试；超时或下载失败时先检查百炼调用记录，避免重复生成扣费。</p>
+<p>重绘请求关闭可选水印，图片结果需要实际核对。图片在浏览器压缩后经你的 Worker 发给百炼，没有上传到此网站的长期图库。草稿未确认时不替换当前原图或图纸；体验口令只在当前页面内存中使用，服务地址保存在本机浏览器。</p>
+<p>这是一人试用方案。体验口令相当于调用权限，请自己保管。若以后面向陌生访客开放，应增加登录、每人额度和总预算控制后再开放。</p>
+</main></body></html>

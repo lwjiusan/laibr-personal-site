@@ -1,0 +1,9 @@
+{
+  "name": "laibr-personal-site",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/beads-ai-worker.test.mjs tests/beads-pixel-core.test.cjs tests/travel-map.test.mjs",
+    "deploy": "npx wrangler deploy"
+  }
+}

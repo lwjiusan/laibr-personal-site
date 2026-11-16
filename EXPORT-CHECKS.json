@@ -1,0 +1,9 @@
+{
+  "site_version": 21,
+  "tests_passed": 18,
+  "dist_matches_published_source": true,
+  "audio_tracks": 7,
+  "credential_pattern_scan": "passed",
+  "file_count": 84,
+  "largest_static_file_bytes": 11493741
+}

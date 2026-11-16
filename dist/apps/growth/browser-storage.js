@@ -1,0 +1,1 @@
+window.growthDesktop={readState(){try{return {ok:true,value:localStorage.getItem('laibr-growth-web-v1')}}catch(e){return {ok:false,error:e.message}}},writeState(value){try{localStorage.setItem('laibr-growth-web-v1',value);return {ok:true}}catch(e){return {ok:false,error:e.message}}}};

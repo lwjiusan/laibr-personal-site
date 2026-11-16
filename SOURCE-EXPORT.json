@@ -1,0 +1,6 @@
+{
+  "site_version": 21,
+  "source_commit": "09aa0a4bde69d57d5e84b7ba1676e75c8aa83c20",
+  "static_directory": "dist",
+  "export_note": "Static files unchanged; local deployment config and handoff documents added."
+}
