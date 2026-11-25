@@ -37,6 +37,7 @@ nav{margin-left:auto;margin-right:15px;gap:30px}nav a{font:18px var(--hand);whit
 .back-home{position:absolute;left:0;top:18px;font:17px var(--hand);padding:8px 4px;border-bottom:1px solid #bac99c}.back-home:hover{color:#748b4f}
 .now-section.view-panel{margin:0 auto 35px;padding:100px 40px 55px;min-height:580px}.now-section .back-home{left:40px}.contact-section.view-panel{padding:100px 50px 65px;margin:0 auto 40px}.contact-section .back-home{left:50px}.about-section.view-panel{padding-top:100px}
 .project{background:#faf9f3}.project:nth-child(even){background:#f5f7eb}.music-section.view-panel{padding-top:95px}
+.project-visit{font-size:12px;color:var(--green-dark)}
 @keyframes enter-room{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* About: short chapters alternate around the centre line, including on narrow screens. */
 .about-section.view-panel{display:block;padding-left:20px;padding-right:20px;max-width:1100px}

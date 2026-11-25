@@ -7,7 +7,7 @@
   <title>laibr 的手绘小天地</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261116-1">
-  <link rel="stylesheet" href="explore.css?v=20261116-2">
+  <link rel="stylesheet" href="explore.css?v=20261125-1">
   <link rel="stylesheet" href="travel.css?v=20261113-1">
   <link rel="stylesheet" href="music-player.css?v=20261116-1">
   <link rel="stylesheet" href="now-page.css?v=20261116-1">
@@ -21,6 +21,7 @@
     <symbol id="camera" viewBox="0 0 160 120"><path d="m20 38 122-5 7 70-126 4ZM46 37l7-18 37-1 11 17M30 38l-1-13 12-1 2 13M120 47l12-1 1 11-12 1Z"/><circle cx="82" cy="70" r="27"/><circle cx="82" cy="70" r="17"/><path d="M71 60q7-8 16-3M13 19l-5-8M26 14l1-11M137 17l9-8"/></symbol>
     <symbol id="house" viewBox="0 0 160 120"><path d="m21 57 31-40 54-3 32 39ZM31 58v53h94V56M71 110V75h26v35M42 69h17v19H42ZM104 67h13v18h-13M94 14V2h15v12M97 0q-14-7-5-15"/><path d="M7 110q-4-25 16-15M139 111q12-25 13-7M51 110v-9M49 102q-18 1-16-15 17-2 16 15ZM51 104q17-1 16-15-17-3-16 15Z"/></symbol>
     <symbol id="beads" viewBox="0 0 160 120"><path d="M28 19h96v88H28Z" stroke-dasharray="2 7"/><g fill="currentColor" stroke="none"><circle cx="61" cy="40" r="5"/><circle cx="93" cy="40" r="5"/><circle cx="61" cy="55" r="5"/><circle cx="93" cy="55" r="5"/><circle cx="47" cy="70" r="5"/><circle cx="61" cy="84" r="5"/><circle cx="77" cy="89" r="5"/><circle cx="93" cy="84" r="5"/><circle cx="108" cy="70" r="5"/></g><path d="M139 23v15m-7-7h15M16 72l-7 4M20 88l-7-1"/></symbol>
+    <symbol id="crosshair" viewBox="0 0 160 120"><circle cx="80" cy="60" r="38"/><circle cx="80" cy="60" r="4"/><path d="M80 13v23m0 48v23M33 60h23m48 0h23"/></symbol>
   </defs></svg>
   <header class="header wrap">
     <a href="#home" class="brand" aria-label="laibr 首页"><svg><use href="#leaf"/></svg><span>laibr<span class="brand-dot">.</span></span><small>的小天地</small></a>
@@ -34,14 +35,14 @@
         <img class="studio-art" src="assets/studio-scene.png" alt="手绘小书房：穿橙衣的 laibr 坐在书桌前，桌上有电脑、笔记本、相机和唱片机，墙上贴着旅行地图。下方的小物件可以点击。" width="1536" height="1024" fetchpriority="high">
         <p class="studio-intro">你好，我是 laibr。<br>喜欢用 AI 做小玩意，<br>也喜欢旅行、听说唱。<br><span>把好奇的事，一件件试出来。</span></p>
         <p class="scene-invitation">点点这些小物件，认识我。 <span aria-hidden="true">↙</span></p>
-        <a class="hotspot spot-works" href="#works"><span class="hotspot-label">AI 作品 ↗</span><span class="sr-only">：点击电脑查看四个 AI 作品</span></a>
+        <a class="hotspot spot-works" href="#works"><span class="hotspot-label">AI 作品 ↗</span><span class="sr-only">：点击电脑查看 AI 作品</span></a>
         <a class="hotspot spot-travel" href="#travel"><span class="hotspot-label">旅行足迹 ↗</span><span class="sr-only">：点击地图查看已点亮城市</span></a>
         <a class="hotspot spot-music" href="#music"><span class="hotspot-label">听听说唱 ▷</span><span class="sr-only">：点击唱片机打开七首歌单</span></a>
         <a class="hotspot spot-about" href="#about"><span class="hotspot-label">关于我 ↗</span><span class="sr-only">：翻开笔记本了解 laibr</span></a>
         <a class="hotspot spot-now" href="#now"><span class="hotspot-label">我在做什么 ↗</span><span class="sr-only">：点击相机看看最近的尝试</span></a>
         <a class="hotspot spot-contact" href="#contact"><span class="hotspot-label">找到我 ↗</span><span class="sr-only">：点击信封查看邮箱和社交账号</span></a>
       </div>
-      <div class="studio-shelf"><span class="shelf-heading">我的 AI 创作：</span><button data-project="quiz"><svg aria-hidden="true"><use href="#quiz"/></svg>望望测评</button><button data-project="pose"><svg aria-hidden="true"><use href="#camera"/></svg>咔位</button><button data-project="growth"><svg aria-hidden="true"><use href="#house"/></svg>成长小家</button><button data-project="beads"><svg aria-hidden="true"><use href="#beads"/></svg>拼豆工具</button><span class="shelf-divider"></span><span class="shelf-heading">我的社交：</span><a href="https://v.douyin.com/5lUElBSHn8M/" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的抖音主页（新窗口）">抖音 ↗</a><a href="https://xhslink.cn/o/4RqSx67EcY3" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的小红书主页（新窗口）">小红书 ↗</a></div>
+      <div class="studio-shelf"><span class="shelf-heading">我的 AI 创作：</span><button data-project="quiz"><svg aria-hidden="true"><use href="#quiz"/></svg>望望测评</button><button data-project="pose"><svg aria-hidden="true"><use href="#camera"/></svg>咔位</button><button data-project="growth"><svg aria-hidden="true"><use href="#house"/></svg>成长小家</button><button data-project="beads"><svg aria-hidden="true"><use href="#beads"/></svg>拼豆工具</button><a href="https://wa.laiborui.top/"><svg aria-hidden="true"><use href="#crosshair"/></svg>准点</a><span class="shelf-divider"></span><span class="shelf-heading">我的社交：</span><a href="https://v.douyin.com/5lUElBSHn8M/" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的抖音主页（新窗口）">抖音 ↗</a><a href="https://xhslink.cn/o/4RqSx67EcY3" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的小红书主页（新窗口）">小红书 ↗</a></div>
       <p class="studio-hint"><span aria-hidden="true">✧</span> 点击电脑、地图、唱片机，探索不同内容 <span aria-hidden="true">✧</span></p>
     </section>
     <section id="works" tabindex="-1" hidden class="view-panel section works"><a class="back-home" href="#home">← 返回小天地</a>
@@ -144,7 +145,7 @@
   <footer class="wrap footer"><a href="#home">laibr.</a><p>保持好奇，慢慢做出来。</p><a href="#contact">写封信给我 ↗</a></footer>
   <dialog id="project-dialog" class="modal"><button class="modal-close" data-close aria-label="关闭介绍">×</button><div id="dialog-body"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261116-1" defer></script>
+  <script src="app.js?v=20261125-1" defer></script>
   <script type="module" src="travel-map.mjs?v=20261113-1"></script>
   <script type="module" src="music-player.mjs?v=20261116-1"></script>
 </body></html>
