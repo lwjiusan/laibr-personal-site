@@ -8,28 +8,38 @@ function write(parent,attrs,content){const el=node('text',attrs,parent);el.textC
 const visitedNames=new Set(visitedCities.map(c=>c[0]));
 const capitalNames=new Set(Object.values(capitals));
 const short=name=>name.replace(/维吾尔自治区|壮族自治区|回族自治区|特别行政区|自治区|省|市/g,'');
-const controls={province:$('map-provinces'),capital:$('map-capitals'),cities:$('map-cities')};
+const controls={province:$('map-provinces'),capital:$('map-capitals'),cities:$('map-cities'),cityLabels:$('map-city-labels')};
 let state={zoom:1,x:0,y:0},world,sea,project,drag=null,suppressUntil=0;
 let regions=[],pins=[],selected=-1;
 const context=document.createElement('canvas').getContext('2d');
 const measure=(str,size,bold=false)=>{context.font=`${bold?'600':'400'} ${size}px sans-serif`;return context.measureText(str).width;};
 const setStatus=str=>{$('map-tooltip').textContent=str;};
 if(matchMedia('(max-width:850px)').matches)setStatus('点＋放大，按住地图拖动');
-const list=$('city-list');
+const list=$('city-list'),directory=$('travel-directory'),featured=$('travel-featured-cities');
+function cityButton(city,index){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=city[0];button.dataset.city=index;
+  button.setAttribute('aria-pressed','false');
+  return button;
+}
 $('city-count').textContent=visitedCities.length;
 svg.setAttribute('aria-label',`中国旅行足迹地图，已去过 ${visitedCities.length} 座城市。可用加减按钮缩放，放大后拖动，或用方向键平移。`);
+for(const name of ['北京','青岛','上海','武汉','重庆','大理','深圳','万宁']){
+  const index=visitedCities.findIndex(city=>city[0]===name);
+  if(index!==-1)featured.append(cityButton(visitedCities[index],index));
+}
 for(const group of ['华北','华东','华中与西南','华南']){
   const row=document.createElement('div');row.className='travel-city-group';
   const title=document.createElement('h4');title.textContent=group;
   const buttons=document.createElement('div');buttons.className='travel-city-buttons';
-  visitedCities.forEach((city,i)=>{if(city[4]!==group)return;const b=document.createElement('button');b.type='button';b.textContent=city[0];b.dataset.city=i;b.setAttribute('aria-pressed','false');buttons.append(b);});
+  visitedCities.forEach((city,i)=>{if(city[4]===group)buttons.append(cityButton(city,i));});
   row.append(title,buttons);list.append(row);
 }
-list.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(b)selectCity(Number(b.dataset.city),true);});
+directory.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(b)selectCity(Number(b.dataset.city),true);});
 function selectCity(index,center=false){
   selected=index;const city=visitedCities[index];
   if(!controls.cities.checked)controls.cities.checked=true;
-  list.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.city)===index)));
+  directory.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.city)===index)));
   pins.forEach((p,i)=>{p.group.classList.toggle('is-selected',i===index);p.label.classList.toggle('is-selected',i===index);p.group.setAttribute('aria-pressed',String(i===index));});
   setStatus(`${city[0]} · ${city[3]} · 已点亮的旅行足迹`);
   if(center&&project&&state.zoom>1){const [x,y]=project(city[1],city[2]);const [px,py]=clampPan(WIDTH/2-x*state.zoom,HEIGHT/2-y*state.zoom,state.zoom);state={...state,x:px,y:py};}
@@ -110,10 +120,15 @@ function update(){
     if(hasName||hasCapital)occupied.push([x-width/2,y-h/2,x+width/2,y+h/2]);
   }
   const left=-state.x/state.zoom,top=-state.y/state.zoom,right=left+WIDTH/state.zoom,bottom=top+HEIGHT/state.zoom;
-  for(const p of pins){
-    p.group.style.display=showCities?'':'none';p.label.style.display=showCities?'':'none';p.line.style.display=showCities?'':'none';
+  const showAllLabels=controls.cityLabels.checked;
+  for(const [index,p] of pins.entries()){
+    const showLabel=showCities&&(showAllLabels||index===selected);
+    p.group.style.display=showCities?'':'none';
+    p.ring.setAttribute('r',14/q);p.dot.setAttribute('r',(index===selected?10:p.isCapital?8.7:7.2)/q);
+    p.label.style.display=showLabel?'':'none';p.line.style.display=showLabel?'':'none';
+    if(!showLabel)continue;
     const size=19/q,width=cityLabel(p,size),h=29/q;let [lx,ly]=nationalCallouts[p.city[0]].map((v,i)=>v-(i?280:32));
-    if(state.zoom>1.4){
+    if(!showAllLabels||state.zoom>1.4){
       const [x,y]=p.point;
       if(x<left||x>right||y<top||y>bottom){p.label.style.display='none';p.line.style.display='none';continue;}
       let best=null;
@@ -130,7 +145,6 @@ function update(){
     p.text.setAttribute('x',6/q);p.text.setAttribute('y',h/2);
     const [x,y]=p.point,tx=lx>x?lx:lx+width,ty=ly+h/2;
     p.line.setAttribute('d',`M${x} ${y}L${(x+tx)/2} ${y}L${tx} ${ty}`);
-    p.ring.setAttribute('r',9/q);p.dot.setAttribute('r',5.2/q);
   }
 }
 async function draw(){
@@ -138,7 +152,7 @@ async function draw(){
     const response=await fetch(new URL('./assets/china.json',import.meta.url));if(!response.ok)throw Error('map');
     const data=await response.json(),features=data.features.filter(f=>f.properties.name);
     project=createProjection(features);world=node('g',{'data-map-world':''});
-    const outlines=node('g',{'aria-hidden':'true'},world),regionLayer=node('g',{'data-province-labels':''},world),leaders=node('g',{},world),dots=node('g',{},world),labels=node('g',{},world);
+    const outlines=node('g',{'aria-hidden':'true',filter:'url(#travel-land-edge)'},world),regionLayer=node('g',{'data-province-labels':''},world),leaders=node('g',{},world),dots=node('g',{},world),labels=node('g',{},world);
     for(const f of features){
       for(const poly of mainPolygons(f)){const p=node('path',{d:pathFor(poly,project),class:'travel-province','data-province':f.properties.name},outlines);node('title',{},p).textContent=f.properties.name;}
       const name=short(f.properties.name),capital=capitals[f.properties.name];
@@ -152,14 +166,15 @@ async function draw(){
     }
     visitedCities.forEach((city,i)=>{
       const point=project(city[1],city[2]),line=node('path',{class:'visited-leader'},leaders);
-      const group=node('g',{class:'city-pin','data-city-index':i,transform:`translate(${point[0]} ${point[1]})`,tabindex:0,role:'button','aria-label':`${city[0]}，${city[3]}，已去过`,'aria-pressed':'false'},dots);
+      const isCapital=capitalNames.has(city[0]);
+      const group=node('g',{class:isCapital?'city-pin is-capital':'city-pin','data-city-index':i,transform:`translate(${point[0]} ${point[1]})`,tabindex:0,role:'button','aria-label':`${city[0]}，${city[3]}，已去过`,'aria-pressed':'false'},dots);
       const ring=node('circle',{r:9,class:'pin-ring'},group),dot=node('circle',{r:5.2,class:'pin-dot'},group);
       const label=node('g',{class:'visited-label','data-city-index':i,'data-visited-label':city[0]},labels),bg=node('rect',{height:29,rx:5},label);
       const text=write(label,{'dominant-baseline':'middle',x:6,y:14.5},city[0]);
       const select=()=>{if(performance.now()>=suppressUntil)selectCity(i);};
       group.addEventListener('click',select);label.addEventListener('click',select);
       group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCity(i);}});
-      pins.push({city,point,line,group,ring,dot,label,bg,text});
+      pins.push({city,isCapital,point,line,group,ring,dot,label,bg,text});
     });
     sea=node('g',{'data-south-china-sea':''});node('rect',{x:1292,y:671,width:104,height:184,rx:3,fill:'#fafbf6',stroke:'#b8c49f','stroke-width':1},sea);
     const seaProject=(lon,lat)=>[1298+(lon-105)*5.1,677+(25-lat)*7];

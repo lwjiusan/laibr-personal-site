@@ -1,26 +1,255 @@
-/* Contact: the user's existing illustrated avatar, with live text and controls. */
-#contact.contact-illustrated{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:46px;align-items:center;max-width:1210px;margin:0 auto 22px;padding:127px 0 22px;background:#fff;border:0;border-radius:0;overflow:visible;min-height:0}
-#contact .back-home{left:0;top:28px;font-size:19px}
-.contact-copy{min-width:0;padding:18px 0 15px}
-#contact .eyebrow{font:600 15px/1.6 var(--sans);letter-spacing:3px;color:#7c8d5d;margin:0 0 18px}
-#contact h2{font:700 clamp(39px,4.3vw,62px)/1.55 var(--sans);letter-spacing:-1.6px;color:#30322b;margin:0;position:relative;white-space:nowrap}
-.contact-title-mark{display:block;width:360px;height:38px;max-width:66%;fill:none;stroke:#76874f;stroke-width:5.2;stroke-linecap:round;margin:-1px 12% 38px auto}.contact-title-mark .contact-yellow{stroke:#edc551;stroke-width:6}
-.contact-email-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:clamp(16px,2vw,24px)}
-#contact .email{font:500 30px/1.6 var(--sans);padding-bottom:7px;letter-spacing:0;border-bottom:1.5px solid #95a379;white-space:nowrap;display:inline-flex;align-items:center;gap:21px}
-#contact .email>span{font:34px/1 var(--sans);color:#6c8050;margin:0}
-.contact-copy-button{display:inline-flex;gap:10px;align-items:center;justify-content:center;border:1.5px solid #6f844b;border-radius:14px;padding:11px 17px;font:600 17px/1.5 var(--sans);color:#60733e;background:#fff;white-space:nowrap;transition:background .2s}
-.contact-copy-button:hover{background:#f3f6eb}.contact-copy-button svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.9;fill:none;flex:none}
-.contact-wechat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:clamp(14px,2.2vw,24px);background:#eaf0dc;border:1px solid #d5e0c1;border-radius:16px}
-.contact-wechat-label{font:700 clamp(21px,2.4vw,28px)/1.4 var(--sans);color:#46592d}
-.contact-wechat-id{margin-top:3px;font:700 clamp(30px,3.5vw,43px)/1.15 var(--sans);color:#303a24;overflow-wrap:anywhere}
-.contact-wechat .contact-copy-button{font-size:clamp(16px,1.7vw,21px);padding:10px 14px;border-color:#526638;background:#526638;color:#fff}
-.contact-wechat .contact-copy-button:hover{background:#40522b;border-color:#40522b}
-.contact-socials{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:23px;margin-top:24px}
-.contact-socials a{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;white-space:nowrap;padding:18px 13px;background:#f0f3e7;border-radius:21px;font:500 22px/1.5 var(--sans);transition:background .2s,transform .2s}
-.contact-socials a:hover{background:#e7eed9;transform:translateY(-2px)}.contact-socials svg{width:34px;height:34px;fill:#7b8e52;flex:none}.contact-link-arrow{font-size:27px;color:#6c7f49}.contact-xhs-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:2px solid #71834d;border-radius:9px;color:#657849;font:600 10px/1 var(--sans);flex:none}
-.contact-portrait{overflow:hidden;aspect-ratio:.8;width:100%;max-width:400px;justify-self:end;align-self:center;margin:0}.contact-portrait img{display:block;width:140%;height:auto;max-width:none;margin-left:-20%}
-body[data-view=contact] .footer{padding-top:27px;padding-bottom:28px}body[data-view=contact] .footer p{font:16px/1.7 var(--hand);color:#8c937f}body[data-view=contact] .footer>a:last-child{visibility:hidden}
-@media(max-width:1180px){#contact.contact-illustrated{grid-template-columns:minmax(0,1.8fr) minmax(255px,1fr);gap:30px;padding-top:120px}#contact h2{font-size:48px}#contact .email{font-size:25px;gap:16px}.contact-email-row{gap:18px}.contact-copy-button{font-size:15px;padding:10px 13px;border-radius:11px}.contact-copy-button svg{width:20px;height:20px}.contact-socials{gap:16px;margin-top:22px}.contact-socials a{font-size:19px;gap:10px;padding:15px 10px}.contact-socials svg{width:28px;height:28px}.contact-link-arrow{font-size:23px}.contact-title-mark{width:310px;margin-bottom:29px}}
-@media(max-width:900px){#contact.contact-illustrated{grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:22px}#contact h2{font-size:38px}#contact .email{font-size:23px}.contact-email-row{gap:14px}.contact-copy-button{font-size:13px;padding:8px 12px}.contact-socials{grid-template-columns:1fr;gap:12px;margin-top:18px}.contact-socials a{justify-content:flex-start;padding:13px 18px}.contact-link-arrow{margin-left:auto}.contact-title-mark{width:260px;margin-bottom:24px}#contact .eyebrow{font-size:12px;letter-spacing:2.4px}.contact-portrait{align-self:start;margin-top:45px}}
-@media(max-width:760px){#contact.contact-illustrated{grid-template-columns:minmax(0,1fr);gap:20px;padding:102px 0 10px;margin:0 auto 0;min-height:0}#contact .back-home{left:0;top:17px;font-size:16px}.contact-copy{padding:0;position:relative;z-index:1}#contact .eyebrow{font-size:11px;letter-spacing:2.3px;margin-bottom:16px}#contact h2{font-size:clamp(29px,8.5vw,39px);line-height:1.6;letter-spacing:-1px}.contact-title-mark{height:27px;max-width:68%;margin:0 7% 24px auto;stroke-width:5}.contact-email-row{gap:18px;align-items:center}#contact .email{font-size:25px;gap:18px;padding-bottom:6px}#contact .email>span{font-size:28px}.contact-copy-button{font-size:14px;padding:9px 15px;gap:9px}.contact-copy-button svg{width:20px;height:20px}.contact-socials{margin-top:16px;gap:12px}.contact-socials a{font-size:18px;padding:14px 18px;border-radius:16px;gap:14px}.contact-socials svg{width:29px;height:29px}.contact-xhs-icon{width:30px;height:30px;font-size:8px;border-radius:7px}.contact-link-arrow{font-size:23px}.contact-portrait{width:220px;max-width:70%;justify-self:center;margin:8px 0 0;aspect-ratio:.82}body[data-view=contact] .footer{display:grid;grid-template-columns:1fr;text-align:center;gap:0;padding:20px 0 24px}body[data-view=contact] .footer>a{display:none}body[data-view=contact] .footer p{font-size:13px}}
-@media(max-width:360px){#contact .email{font-size:22px;gap:14px}#contact h2{font-size:28px}.contact-socials a{font-size:17px}}
+body[data-view="contact"] {
+  background: #fbf9f6;
+  --contact-ink: #212d12;
+  --contact-olive: #485a25;
+  --contact-outline: #647147;
+}
+
+body[data-view="contact"] > .header {
+  max-width: min(1466px, calc(100% - 48px));
+  border-color: #a2aa8c;
+}
+body[data-view="contact"] > main.wrap { max-width: 1536px; padding-inline: clamp(18px, 3vw, 46px); }
+body[data-view="contact"] .brand { gap: 10px; color: var(--contact-ink); font-family: var(--sans); font-weight: 800; }
+body[data-view="contact"] .brand small { display: none; }
+body[data-view="contact"] .brand svg { fill: #66784a; stroke: #4c5e32; }
+body[data-view="contact"] .brand-dot { color: inherit; }
+body[data-view="contact"] .header-contact { color: var(--contact-ink); border-color: var(--contact-ink); }
+body[data-view="contact"] .header-contact.active { background: transparent; }
+
+#contact.contact-illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, .965fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 37px);
+  align-items: start;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(47px, 4vw, 61px) 0 clamp(26px, 3.5vw, 52px);
+}
+#contact .back-home {
+  top: clamp(12px, 1.8vw, 27px);
+  left: clamp(0px, 1.5vw, 23px);
+  z-index: 2;
+  padding-bottom: 3px;
+  border-bottom-color: transparent;
+  color: var(--contact-ink);
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+}
+#contact .back-home:hover { border-bottom-color: currentColor; }
+.contact-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-top: clamp(21px, 3.3vw, 49px);
+  color: var(--contact-ink);
+}
+.contact-heading { margin: 0 0 clamp(22px, 3.4vw, 52px) clamp(0px, 2.6vw, 40px); }
+.contact-kicker {
+  position: relative;
+  width: max-content;
+  margin: 0 0 clamp(6px, .8vw, 12px) clamp(24px, 2.75vw, 42px);
+  font: 800 clamp(22px, 2.6vw, 40px)/1.25 var(--sans);
+}
+.contact-kicker-line, .contact-title-line, .contact-spark {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.contact-kicker-line {
+  width: 124%;
+  height: clamp(9px, 1.4vw, 20px);
+  margin-left: -7%;
+  stroke: #a2bb55;
+  stroke-width: 5.5;
+}
+.contact-spark {
+  position: absolute;
+  width: clamp(26px, 3.5vw, 52px);
+  height: auto;
+  aspect-ratio: 1;
+  stroke: #b3bd41;
+  stroke-width: 5;
+}
+.contact-kicker .contact-spark { right: calc(100% + 10px); top: -11px; }
+#contact-title {
+  margin: 0;
+  color: var(--contact-ink);
+  font: 900 clamp(34px, 5.6vw, 86px)/1.19 var(--sans);
+  letter-spacing: .031em;
+}
+.contact-title-line {
+  width: 55%;
+  height: clamp(13px, 1.75vw, 26px);
+  margin: 0 9% 0 auto;
+  stroke: #ff931f;
+  stroke-width: 6;
+}
+
+.contact-wechat, .contact-email-row { display: grid; align-items: center; }
+.contact-wechat {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(9px, 2.16vw, 33px);
+  min-height: clamp(106px, 11.7vw, 180px);
+  padding: clamp(12px, 1.75vw, 27px);
+  border: 1px solid #edf0d7;
+  border-radius: clamp(14px, 1.45vw, 23px);
+  background: radial-gradient(ellipse at 20% 18%, #f0f2dc, transparent 73%), #e9edce;
+}
+.contact-wechat-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 8.55vw, 131px);
+  min-height: clamp(42px, 5.15vw, 79px);
+  border-right: 1px solid var(--contact-outline);
+  color: var(--contact-olive);
+}
+.contact-wechat-icon .contact-spark { top: -21%; left: -9%; width: 47%; }
+.contact-bubbles {
+  display: block;
+  width: 75%;
+  max-width: 94px;
+  overflow: visible;
+  fill: #f7f7e8;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-wechat-label { margin: 0 0 4px; font-weight: 650; font-size: clamp(14px, 1.78vw, 27px); line-height: 1.15; }
+.contact-wechat-id { margin: 0; font: 800 clamp(29px, 4.2vw, 64px)/1.06 var(--sans); letter-spacing: -.023em; }
+.contact-copy-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(40px, 3.5vw, 54px);
+  padding: 5px clamp(9px, 1.8vw, 28px);
+  border: 1px solid var(--contact-olive);
+  border-radius: clamp(9px, .95vw, 15px);
+  background: #4c5d27;
+  color: #fffef6;
+  font: 700 clamp(13px, 1.6vw, 24px)/1.35 var(--sans);
+  white-space: nowrap;
+}
+.contact-copy-button:hover { background: #37461d; }
+
+.contact-email-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(8px, 1.1vw, 17px);
+  min-height: clamp(65px, 6.25vw, 96px);
+  margin-top: clamp(12px, 1.75vw, 27px);
+  padding: 9px clamp(12px, 2.08vw, 32px);
+  border: 1px solid var(--contact-outline);
+  border-radius: clamp(10px, 1.05vw, 16px);
+}
+.contact-email {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(8px, 1.3vw, 20px);
+  align-items: center;
+  color: var(--contact-ink);
+  font: 750 clamp(16px, 2.3vw, 35px)/1.2 var(--sans);
+  letter-spacing: -.04em;
+}
+.contact-email > span:last-child { overflow-wrap: anywhere; }
+.contact-email:hover > span:last-child { text-decoration: underline; text-underline-offset: .15em; }
+.contact-email-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 7.2vw, 110px);
+  min-height: 40px;
+  padding-right: clamp(5px, 1vw, 15px);
+  border-right: 1px solid var(--contact-outline);
+  color: var(--contact-olive);
+}
+.contact-email-icon svg, .contact-book-icon {
+  display: block;
+  width: clamp(27px, 3.8vw, 58px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 2.1vw, 32px);
+  margin-top: clamp(13px, 2vw, 30px);
+}
+.contact-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.56vw, 24px);
+  min-height: clamp(55px, 5vw, 77px);
+  padding: 8px;
+  border: 1px solid var(--contact-outline);
+  border-bottom-width: 1.5px;
+  border-radius: clamp(10px, 1.04vw, 16px);
+  color: var(--contact-ink);
+  font: 750 clamp(16px, 2vw, 30px)/1.3 var(--sans);
+  white-space: nowrap;
+}
+.contact-socials a:hover { background: #eff1df; }
+.contact-socials svg { flex: none; width: clamp(26px, 3.4vw, 52px); color: var(--contact-olive); }
+.contact-douyin-icon { fill: currentColor; }
+
+.cooperation-art {
+  min-width: 0;
+  margin: clamp(-31px, -2vw, -10px) -2.1vw 0 clamp(-85px, -5.5vw, -18px);
+  pointer-events: none;
+}
+.cooperation-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(0deg, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+body[data-view="contact"] .footer { padding-block: 16px 26px; }
+body[data-view="contact"] .footer > a:last-child { visibility: hidden; }
+
+@media (min-width: 901px) {
+  .cooperation-art img { aspect-ratio: .96; }
+  body[data-view="contact"] > .header { gap: clamp(16px, 3.5vw, 53px); padding-inline: clamp(14px, 2.5vw, 38px) 16px; }
+  body[data-view="contact"] .brand { font-size: clamp(36px, 3.3vw, 50px); }
+  body[data-view="contact"] .brand svg { width: clamp(32px, 4vw, 60px); height: auto; aspect-ratio: 1 / 1.2; }
+  body[data-view="contact"] .header nav { gap: clamp(17px, 3.8vw, 59px); }
+  body[data-view="contact"] .header nav a,
+  body[data-view="contact"] .header-contact { font: 750 clamp(17px, 1.72vw, 26px)/1.32 var(--sans); }
+  body[data-view="contact"] .header-contact { padding: 8px clamp(17px, 2.08vw, 32px); border-width: 2px; border-radius: 16px; }
+}
+
+@media (max-width: 900px) {
+  body[data-view="contact"] > .header { max-width: 100%; padding-inline: clamp(18px, 3vw, 28px); }
+  #contact.contact-illustrated { grid-template-columns: minmax(0, 1fr); max-width: 670px; margin-inline: auto; gap: 23px; padding-top: 59px; }
+  .contact-copy { padding-top: 15px; }
+  .contact-kicker { margin-left: 36px; }
+  #contact-title { font-size: clamp(35px, 8.5vw, 69px); letter-spacing: -.012em; }
+  .contact-wechat-id { font-size: clamp(28px, 6vw, 54px); }
+  .contact-bubbles { width: 72%; }
+  .contact-email-icon { min-height: 31px; }
+  .cooperation-art { width: min(100%, 615px); margin: 0 auto; }
+}
+
+@media (max-width: 430px) {
+  .contact-kicker .contact-spark { top: -6px; right: calc(100% + 7px); }
+  .contact-wechat-icon { width: 44px; }
+  .contact-wechat-label { font-size: 13px; }
+  .contact-wechat-id { font-size: clamp(25px, 7vw, 30px); }
+  .contact-email-icon { width: 35px; }
+  .contact-copy-button { min-height: 42px; padding-inline: 8px; }
+}
+
+@media (max-width: 355px) {
+  .contact-email { letter-spacing: -.06em; }
+  .contact-email-row { padding-inline: 9px; }
+}
