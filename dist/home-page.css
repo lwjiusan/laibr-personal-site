@@ -1,0 +1,207 @@
+.explore-site {
+  --home-olive: #4b5d32;
+  --home-ink: #262f1d;
+  --home-border: #d9dfce;
+}
+
+.explore-site .header,
+.explore-site main.wrap,
+.explore-site .footer {
+  max-width: 1320px;
+}
+
+.explore-site .header {
+  border-bottom: 1px solid var(--home-border);
+}
+
+.explore-site .header-contact {
+  padding: 5px 16px;
+  border: 1px solid var(--home-olive);
+  border-radius: 10px;
+  color: var(--home-olive);
+  white-space: nowrap;
+}
+
+.explore-site .header-contact:hover,
+.explore-site .header-contact.active {
+  background: #edf2e1;
+}
+
+.studio-home {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 22px;
+  padding: 23px 0 10px;
+}
+
+.home-intro { padding: 24px 0; }
+.home-greeting { margin: 0 0 13px; color: var(--home-olive); font: 600 21px/1.5 var(--sans); }
+.home-intro h1 {
+  margin: 0;
+  color: var(--home-ink);
+  font: 750 clamp(32px, 4.3vw, 58px)/1.28 var(--sans);
+  letter-spacing: -.04em;
+}
+.home-intro h1 span {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: underline #e8a331 4px;
+  text-underline-offset: .2em;
+}
+.home-motto { margin: 23px 0 22px; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.75; color: #555e4c; }
+.home-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 17px;
+  border-radius: 9px;
+  background: var(--home-olive);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.home-button:hover { background: #384926; }
+.home-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 42px;
+  margin-top: 6px;
+  color: var(--home-olive);
+  font-size: 14px;
+}
+.home-scroll span { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+
+.home-room { min-width: 0; margin: 0; }
+.home-scene {
+  position: relative;
+  aspect-ratio: 1.85;
+  isolation: isolate;
+}
+.home-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom center; }
+.home-room figcaption { text-align: right; margin: 6px 0 0; font-size: 13px; color: #626e56; }
+.room-link {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: var(--hit-width, 17%);
+  min-width: 44px;
+  height: var(--hit-height, 14%);
+  min-height: 38px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.room-link span {
+  white-space: nowrap;
+  border: 1px solid #84936c;
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: #fffff4;
+  color: #334326;
+  box-shadow: 0 2px 3px #35432a24;
+  font-size: clamp(11px, 1.12vw, 16px);
+  font-weight: 700;
+  transition: background .15s, box-shadow .15s;
+}
+.room-link:hover span,
+.room-link:focus-visible span { background: #e0edc8; box-shadow: 0 2px 6px #35432a49; }
+.room-computer { --x: 46%; --y: 56%; --hit-width: 21%; --hit-height: 24%; }
+.room-map { --x: 69.5%; --y: 45%; --hit-height: 19%; }
+.room-record { --x: 77.5%; --y: 69%; --hit-width: 20%; --hit-height: 18%; }
+.room-notebook { --x: 28%; --y: 90%; --hit-width: 22%; }
+.room-camera { --x: 56.5%; --y: 87%; --hit-width: 14%; }
+.room-envelope { --x: 82%; --y: 90%; --hit-width: 14%; }
+
+.home-featured,
+.home-resources,
+.home-stories,
+#contact.home-contact { margin-top: clamp(26px, 4vw, 52px); scroll-margin-top: 20px; }
+.home-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.home-section-heading h2,
+.home-resources h2,
+.home-story h2 { color: var(--home-ink); font: 700 clamp(22px, 3vw, 34px)/1.3 var(--sans); }
+.home-text-link { font-weight: 650; color: var(--home-olive); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.featured-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--home-border); border-radius: 14px; padding: 12px; }
+.featured-card h3 { margin: 12px 0 4px; font: 700 clamp(20px, 2.15vw, 27px)/1.3 var(--sans); color: var(--home-ink); }
+.featured-card p { margin: 0 0 12px; color: #525c4a; font-size: 15px; line-height: 1.6; }
+.featured-card .home-button { margin-top: auto; }
+.featured-preview { width: 100%; aspect-ratio: 2.2; border-radius: 9px; overflow: hidden; display: grid; place-items: center; }
+.featured-preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.featured-aim {
+  background-color: #263744;
+  background-image: linear-gradient(#b6c8d418 1px, transparent 1px), linear-gradient(90deg, #b6c8d418 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.featured-aim svg { width: 38%; height: 86%; fill: none; stroke: #f1c186; stroke-width: 1.8; }
+.featured-beads { background: #f3f4eb; }
+.featured-growth { background: #ededd5; }
+
+.home-resources,
+.home-story { padding: clamp(16px, 3vw, 32px); border-radius: 14px; }
+.home-resources { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f7f5eb; }
+.home-resources svg { flex: 0 0 clamp(54px, 9vw, 110px); width: clamp(54px, 9vw, 110px); fill: #edf2df; stroke: #65754c; stroke-width: 2; stroke-linejoin: round; }
+.home-resources p,
+.home-story p { margin: 6px 0 0; font-size: 16px; line-height: 1.65; color: #525c4a; }
+.home-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.home-story { display: flex; align-items: center; gap: 16px; border: 1px solid var(--home-border); }
+.home-story:hover { background: #f7f9f0; }
+.home-story svg { flex: 0 0 56px; width: 56px; height: 54px; fill: none; stroke: #738656; stroke-width: 2; stroke-linecap: round; }
+.home-story h2 { font-size: clamp(20px, 2.4vw, 27px); }
+
+#contact.contact-illustrated.home-contact {
+  max-width: none;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+  gap: clamp(12px, 3vw, 36px);
+  margin-bottom: 32px;
+  padding: clamp(16px, 3vw, 36px);
+  background: #edf2e1;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+}
+.contact-envelope { overflow: hidden; position: relative; aspect-ratio: 1.35; mix-blend-mode: multiply; }
+.contact-envelope img { position: absolute; left: -362%; bottom: 6%; display: block; width: 500%; height: auto; max-width: none; }
+#contact.home-contact .contact-copy { padding: 0; }
+#contact.home-contact h2 { font-size: clamp(26px, 3.3vw, 39px); }
+#contact.home-contact .contact-wechat { padding: 12px 0; border: 0; background: transparent; }
+#contact.home-contact .contact-wechat-id { font-size: clamp(29px, 3.5vw, 43px); }
+#contact.home-contact .contact-email-row { margin-top: 8px; gap: 10px 16px; }
+#contact.home-contact .email { font-size: clamp(18px, 2vw, 24px); gap: 9px; }
+#contact.home-contact .email > span { font-size: 21px; }
+#contact.home-contact .contact-socials { margin-top: 14px; }
+#contact.home-contact .contact-socials a { background: #ffffffa6; padding: 9px 12px; font-size: 15px; }
+#contact.home-contact .contact-socials svg,
+#contact.home-contact .contact-xhs-icon { width: 25px; height: 25px; }
+#contact.home-contact .contact-link-arrow { font-size: 18px; }
+
+@media (max-width: 760px) {
+  .explore-site .header { min-height: 0; padding-block: 12px 8px; gap: 7px 10px; }
+  .explore-site .header nav { width: 100%; margin: 0; gap: 18px; }
+  .explore-site .header-contact { padding-inline: 10px; }
+  .studio-home { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 14px; }
+  .home-intro { padding: 14px 0 0; }
+  .home-greeting { font-size: 17px; }
+  .home-intro h1 { font-size: clamp(28px, 7vw, 42px); }
+  .home-motto { margin: 16px 0 12px; }
+  .room-link span { font-size: clamp(10px, 2.7vw, 15px); padding: 3px 5px; }
+  .featured-grid { gap: 10px; }
+  .featured-card { padding: 9px; }
+  .featured-card p { font-size: 14px; }
+  .home-story { align-items: flex-start; gap: 8px; }
+  .home-story svg { flex-basis: 37px; width: 37px; height: 40px; }
+  #contact.contact-illustrated.home-contact { grid-template-columns: minmax(0, 1fr); }
+  .contact-envelope { display: none; }
+}
+
+@media (max-width: 530px) {
+  .featured-grid,
+  .home-stories { grid-template-columns: minmax(0, 1fr); }
+  .home-section-heading { flex-wrap: wrap; }
+}

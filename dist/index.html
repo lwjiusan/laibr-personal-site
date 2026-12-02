@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="music-player.css?v=20261116-1">
   <link rel="stylesheet" href="now-page.css?v=20261116-1">
   <link rel="stylesheet" href="contact-page.css?v=20261127-2">
+  <link rel="stylesheet" href="home-page.css?v=20261202-1">
 </head>
 <body class="explore-site">
   <a class="skip" href="#main">跳到正文</a>
@@ -26,25 +27,60 @@
   </defs></svg>
   <header class="header wrap">
     <a href="#home" class="brand" aria-label="laibr 首页"><svg><use href="#leaf"/></svg><span>laibr<span class="brand-dot">.</span></span><small>的小天地</small></a>
-    <nav aria-label="主导航"><a href="#home">首页</a><a href="#about">关于我</a><a href="#works">AI 作品</a><a href="#travel">旅行足迹</a><a href="#music">听听说唱</a><a href="#now">我在做什么</a></nav>
-    <a class="header-contact" href="#contact">找到我 ↗</a>
+    <nav aria-label="主导航"><a href="#works">工具与作品</a><a href="#resources">Skill 与资源</a><a href="#about">关于我</a></nav>
+    <a class="header-contact" href="#contact">商务合作</a>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <section id="home" class="studio-home" aria-labelledby="home-title">
-      <div class="studio-heading"><p class="eyebrow">A LITTLE WORLD OF LAIBR</p><h1 id="home-title">欢迎来 <span>laibr</span> 的小天地<span class="heading-spark" aria-hidden="true">✳</span></h1><p class="studio-motto"><span>看看普通人 + AI，能做到什么地步。</span></p></div>
-      <div class="studio-scene">
-        <img class="studio-art" src="assets/studio-scene.png" alt="手绘小书房：穿橙衣的 laibr 坐在书桌前，桌上有电脑、笔记本、相机和唱片机，墙上贴着旅行地图。下方的小物件可以点击。" width="1536" height="1024" fetchpriority="high">
-        <p class="studio-intro">你好，我是 laibr。<br>喜欢用 AI 做小玩意，<br>也喜欢旅行、听说唱。<br><span>把好奇的事，一件件试出来。</span></p>
-        <p class="scene-invitation">点点这些小物件，认识我。 <span aria-hidden="true">↙</span></p>
-        <a class="hotspot spot-works" href="#works"><span class="hotspot-label">AI 作品 ↗</span><span class="sr-only">：点击电脑查看 AI 作品</span></a>
-        <a class="hotspot spot-travel" href="#travel"><span class="hotspot-label">旅行足迹 ↗</span><span class="sr-only">：点击地图查看已点亮城市</span></a>
-        <a class="hotspot spot-music" href="#music"><span class="hotspot-label">听听说唱 ▷</span><span class="sr-only">：点击唱片机打开七首歌单</span></a>
-        <a class="hotspot spot-about" href="#about"><span class="hotspot-label">关于我 ↗</span><span class="sr-only">：翻开笔记本了解 laibr</span></a>
-        <a class="hotspot spot-now" href="#now"><span class="hotspot-label">我在做什么 ↗</span><span class="sr-only">：点击相机看看最近的尝试</span></a>
-        <a class="hotspot spot-contact" href="#contact"><span class="hotspot-label">找到我 ↗</span><span class="sr-only">：点击信封查看邮箱和社交账号</span></a>
+      <div class="home-intro">
+        <p class="home-greeting">你好，我是 laibr</p>
+        <h1 id="home-title">把日常的小需求，<br><span>做成好用的工具。</span></h1>
+        <p class="home-motto">我用 AI 做小工具，也分享做出它们的工作流。</p>
+        <a class="home-button" href="#featured">体验我的工具</a>
+        <a class="home-scroll" href="#featured">向下探索 <span aria-hidden="true"></span></a>
       </div>
-      <div class="studio-shelf"><span class="shelf-heading">我的 AI 创作：</span><button data-project="quiz"><svg aria-hidden="true"><use href="#quiz"/></svg>望望测评</button><button data-project="pose"><svg aria-hidden="true"><use href="#camera"/></svg>咔位</button><button data-project="growth"><svg aria-hidden="true"><use href="#house"/></svg>成长小家</button><button data-project="beads"><svg aria-hidden="true"><use href="#beads"/></svg>拼豆工具</button><a href="https://wa.laiborui.top/"><svg aria-hidden="true"><use href="#crosshair"/></svg>准点</a><span class="shelf-divider"></span><span class="shelf-heading">我的社交：</span><a href="https://v.douyin.com/5lUElBSHn8M/" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的抖音主页（新窗口）">抖音 ↗</a><a href="https://xhslink.cn/o/4RqSx67EcY3" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的小红书主页（新窗口）">小红书 ↗</a></div>
-      <p class="studio-hint"><span aria-hidden="true">✧</span> 点击电脑、地图、唱片机，探索不同内容 <span aria-hidden="true">✧</span></p>
+      <figure class="home-room">
+        <div class="home-scene">
+          <img src="assets/studio-scene.png" alt="laibr 坐在手绘书房的电脑旁" width="1536" height="1024" fetchpriority="high">
+          <a class="room-link room-computer" href="#featured"><span>工具与作品</span></a>
+          <a class="room-link room-map" href="#travel"><span>旅行足迹</span></a>
+          <a class="room-link room-record" href="#music"><span>听听说唱</span></a>
+          <a class="room-link room-notebook" href="#about"><span>关于我</span></a>
+          <a class="room-link room-camera" href="#now"><span>创作记录</span></a>
+          <a class="room-link room-envelope" href="#contact"><span>联系我</span></a>
+        </div>
+        <figcaption>点击书房里的小物件</figcaption>
+      </figure>
+    </section>
+    <section id="featured" class="home-featured" tabindex="-1" aria-labelledby="featured-title">
+      <div class="home-section-heading">
+        <h2 id="featured-title">精选免费工具</h2><a class="home-text-link" href="#works">查看全部作品</a>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-card">
+          <div class="featured-preview featured-aim" aria-hidden="true"><svg><use href="#crosshair"/></svg></div>
+          <h3>准点</h3><p>找到适合你的无畏契约灵敏度。</p>
+          <a class="home-button" href="https://wa.laiborui.top/" aria-label="立即体验准点">立即体验</a>
+        </article>
+        <article class="featured-card">
+          <div class="featured-preview featured-beads"><img src="assets/products/beads-quality-comparison.png" alt="手绘人物转为多种清晰度的拼豆图纸" width="1056" height="605" loading="lazy"></div>
+          <h3>拼豆工具</h3><p>把喜欢的照片变成可导出的拼豆图纸。</p>
+          <a class="home-button" href="apps/beads/" aria-label="立即体验拼豆工具">立即体验</a>
+        </article>
+        <article class="featured-card">
+          <div class="featured-preview featured-growth"><img src="apps/growth/assets/home.png" alt="成长小家的像素房间" width="1448" height="1086" loading="lazy"></div>
+          <h3>成长小家</h3><p>把待办清单变成一个养成游戏。</p>
+          <a class="home-button" href="apps/growth/" aria-label="立即体验成长小家">立即体验</a>
+        </article>
+      </div>
+    </section>
+    <section id="resources" class="home-resources" tabindex="-1" aria-labelledby="resources-title">
+      <div><h2 id="resources-title">Skill 与资源</h2><p>我自己做的 Skill、模板和工作流。目前还在整理，准备好后会放在这里。</p></div>
+      <svg aria-hidden="true" viewBox="0 0 132 90"><path d="M76 17l37 4-5 52-38-3zM82 31l20 2m-21 9l19 2M16 29h25l10 10h45v40H16zM16 46h80"/></svg>
+    </section>
+    <section id="stories" class="home-stories" aria-label="了解 laibr">
+      <a class="home-story" href="#now"><svg aria-hidden="true"><use href="#camera"/></svg><div><h2>创作记录</h2><p>记录从想法到做出来的过程。</p></div></a>
+      <a class="home-story" href="#about"><svg aria-hidden="true"><use href="#leaf"/></svg><div><h2>关于我</h2><p>我是 laibr，喜欢做工具、旅行和听说唱。</p></div></a>
     </section>
     <section id="works" tabindex="-1" hidden class="view-panel section works"><a class="back-home" href="#home">← 返回小天地</a>
       <div class="section-top"><div><div class="eyebrow">IDEAS, MADE REAL</div><h2><span class="marker green">用 AI 做的小玩意</span></h2></div><p>从一个“要不试试”，到一个真的能用的作品。</p></div>
@@ -128,12 +164,10 @@
         </ul>
       </section>
     </section>
-    <section id="contact" tabindex="-1" hidden class="view-panel section contact-section contact-illustrated" aria-labelledby="contact-title">
-      <a class="back-home" href="#home">← 返回小天地</a>
+    <section id="contact" tabindex="-1" class="contact-section contact-illustrated home-contact" aria-labelledby="contact-title">
+      <div class="contact-envelope" aria-hidden="true"><img src="assets/studio-scene.png" alt="" width="1536" height="1024" loading="lazy"></div>
       <div class="contact-copy">
-        <span class="eyebrow">SAY HELLO</span>
-        <h2 id="contact-title">有趣的想法，<br>可以一起聊聊。</h2>
-        <svg class="contact-title-mark" viewBox="0 0 400 42" aria-hidden="true"><path d="M4 32Q159 12 346 26"/><path class="contact-yellow" d="m371 12 8-12m5 22 10-6"/></svg>
+        <h2 id="contact-title">商务合作</h2>
         <div class="contact-wechat">
           <div>
             <p class="contact-wechat-label">商务合作微信</p>
@@ -147,13 +181,12 @@
           <a href="https://xhslink.cn/o/4RqSx67EcY3" target="_blank" rel="noopener noreferrer" aria-label="打开 laibr 的小红书主页（新窗口）"><span class="contact-xhs-icon" aria-hidden="true">小红书</span><span>小红书 · laibr</span><span class="contact-link-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="contact-portrait"><img src="assets/laibr-ip.png" width="1024" height="1536" alt="穿橙色上衣、戴眼镜的 laibr 手绘形象正在挥手"></div>
     </section>
   </main>
   <footer class="wrap footer"><a href="#home">laibr.</a><p>保持好奇，慢慢做出来。</p><a href="#contact">写封信给我 ↗</a></footer>
   <dialog id="project-dialog" class="modal"><button class="modal-close" data-close aria-label="关闭介绍">×</button><div id="dialog-body"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261125-1" defer></script>
+  <script src="app.js?v=20261202-1" defer></script>
   <script type="module" src="travel-map.mjs?v=20261113-1"></script>
   <script type="module" src="music-player.mjs?v=20261116-1"></script>
 </body></html>

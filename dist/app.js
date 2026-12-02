@@ -28,17 +28,41 @@ function projectDialog(id,entry=false){const p=projects.find(p=>p.id===id);if(!p
 document.addEventListener('click',e=>{const project=e.target.closest('[data-project]'),entry=e.target.closest('[data-entry]'),social=e.target.closest('[data-social]'),copyButton=e.target.closest('[data-copy]');if(project)projectDialog(project.dataset.project);if(entry)projectDialog(entry.dataset.entry,true);if(copyButton)copy(copyButton.dataset.copy);if(e.target.closest('[data-close]'))closeDialog();if(social){const p=socials[social.dataset.social];showDialog(`<span class="eyebrow">FIND ME ON ${p.name==='抖音'?'DOUYIN':'XIAOHONGSHU'}</span><h2>${p.name}上的 laibr</h2><p>记录我学习 AI、把点子做成小玩意的过程。打开${p.name}，搜索下面的账号就能找到我。</p><div class="search-slip"><small>${p.label}</small><strong>${p.handle}</strong><button class="button primary" data-copy="${p.handle}">复制${p.label}</button></div>`);}});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
 $('#copy-email').addEventListener('click',()=>copy('clxsltcd@163.com'));
-// The studio objects and the top navigation share the same hash-based views.
-const viewIds=['home','works','now','travel','music','about','contact'];
-function showView(){
-  const requested=location.hash.slice(1),id=viewIds.includes(requested)?requested:'home';
-  if(id!=='music')window.dispatchEvent(new Event('site:pause-music'));
-  viewIds.forEach(name=>{document.getElementById(name).hidden=name!==id;});
-  document.querySelectorAll('nav a').forEach(link=>{const active=link.hash==='#'+id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
-  document.body.dataset.view=id;
-  document.title=id==='home'?'laibr 的手绘小天地':({works:'AI 作品',now:'我在做什么',travel:'旅行足迹',music:'听听说唱',about:'关于我',contact:'找到我'}[id]+' · laibr 的小天地');
-  window.scrollTo({top:0,behavior:'instant'});
-  if(id!=='home')document.getElementById(id).focus({preventScroll:true});
+// Homepage anchors scroll within the long page. Full pages keep their original hash links.
+const homeSections=['home','featured','resources','stories','contact'];
+const pageTitles=new Map([
+  ['works','工具与作品'], ['now','创作记录'], ['travel','旅行足迹'], ['music','听听说唱'], ['about','关于我'],
+]);
+function showView(event){
+  const requested=location.hash.slice(1);
+  const view=pageTitles.has(requested)?requested:'home';
+  const previous=document.body.dataset.view;
+  if(previous==='music'&&view!=='music')window.dispatchEvent(new Event('site:pause-music'));
+
+  for(const id of homeSections) document.getElementById(id).hidden=view!=='home';
+  for(const id of pageTitles.keys()) document.getElementById(id).hidden=id!==view;
+  document.body.dataset.view=view;
+  document.title=view==='home'?'laibr 的手绘小天地':`${pageTitles.get(view)} · laibr 的小天地`;
+
+  const activeHash=requested==='featured'?'#works':location.hash;
+  for(const link of document.querySelectorAll('nav a, .header-contact')){
+    const active=link.hash===activeHash;
+    link.classList.toggle('active',active);
+    if(active) link.setAttribute('aria-current',view==='home'?'location':'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  if(view!=='home'){
+    window.scrollTo({top:0,behavior:'instant'});
+    document.getElementById(view).focus({preventScroll:true});
+  }else if(homeSections.includes(requested)){
+    const section=document.getElementById(requested);
+    const smooth=event&&previous==='home'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({behavior:smooth?'smooth':'instant'});
+    if(section.hasAttribute('tabindex')) section.focus({preventScroll:true});
+  }else if(previous&&previous!=='home'&&requested!=='main'){
+    window.scrollTo({top:0,behavior:'instant'});
+  }
 }
 window.addEventListener('hashchange',showView);
 showView();
